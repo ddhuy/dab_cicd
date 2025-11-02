@@ -1,0 +1,13 @@
+# The main pipeline for dab_cicd
+resources:
+  pipelines:
+    dab_cicd_pipeline:
+      name: dab_cicd_pipeline
+      catalog: dbw_dab_cicd_dev_4059255850827417
+      schema: dab_cicd_${bundle.target}
+      libraries:
+        - notebook:
+            path: ../src/pipeline.ipynb
+
+      configuration:
+        bundle.sourcePath: ${workspace.file_path}/src
